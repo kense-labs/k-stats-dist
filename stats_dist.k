@@ -2,7 +2,7 @@ namespace stats_dist;
 
 import std;
 import math;
-import .internal.core;
+import .internal.stats_dist_core;
 
 struct DistEval {
     ok:  bool = false,
@@ -26,7 +26,7 @@ fn probability(kind: i64, p1: f64, p2: f64, x: f64) -> DistEval {
         if p2 <= 0.0 { return DistEval { ok: false, rc: 2, .. }; }
         let z = (x - p1) / p2;
         let pdf = exp(-0.5 * z * z) / (p2 * sqrt(2.0 * 3.14159265358979323846));
-        let cdf = 0.5 * (1.0 + core::erf_fast(z / sqrt(2.0)));
+        let cdf = 0.5 * (1.0 + stats_dist_core::erf_fast(z / sqrt(2.0)));
         return DistEval { ok: true, rc: 0, pdf: pdf, cdf: cdf };
     }
     if kind == 1 {
