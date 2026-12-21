@@ -11,14 +11,14 @@ struct DistEval {
     cdf: f64  = 0.0,
 }
 
-fn dist_diagnostic(rc: i64) -> const u8[:] {
+inline fn dist_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     if rc == 1 { return "unsupported distribution kind"; }
     return "invalid distribution parameters";
 }
 
 // kind: 0=Normal(mu=p1, sigma=p2>0), 1=Exponential(rate=p1>0), 2=Uniform(a=p1, b=p2>p1)
-fn probability(kind: i64, p1: f64, p2: f64, x: f64) -> DistEval {
+inline fn probability(kind: i64, p1: f64, p2: f64, x: f64) -> DistEval {
     if kind < 0 || kind > 2 {
         return DistEval { ok: false, rc: 1, .. };
     }

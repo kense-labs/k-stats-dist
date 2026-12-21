@@ -3,7 +3,7 @@ namespace stats_dist_core;
 import std;
 import math;
 
-fn erf_fast(x: f64) -> f64 {
+inline fn erf_fast(x: f64) -> f64 {
     let s = if x < 0.0 { -1.0 } else { 1.0 };
     let a = abs(x);
     let t = 1.0 / (1.0 + 0.3275911 * a);
